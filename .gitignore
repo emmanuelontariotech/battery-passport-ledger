@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.env
+.DS_Store
+
+# Runtime ledger state and generated demonstration keys
+data/
+
+# Local verification artifacts
+playwright-report/
+test-results/
