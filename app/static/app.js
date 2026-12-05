@@ -69,6 +69,7 @@ function organizationName(id) {
 
 function toast(title, message, isError = false) {
   const region = document.getElementById("toast-region");
+  while (region.children.length >= 3) region.firstElementChild.remove();
   const item = document.createElement("div");
   item.className = `toast${isError ? " error" : ""}`;
   item.setAttribute("role", isError ? "alert" : "status");
@@ -484,7 +485,6 @@ function attachListeners() {
     state.actorId = event.target.value;
     localStorage.setItem("battery-passport-actor", state.actorId);
     renderSigner();
-    toast("Signing account changed", `${actor().organization_name} will be used for the next server-side role check.`);
   });
   document.getElementById("refresh-button").addEventListener("click", () => refresh(true).catch(() => {}));
   document.getElementById("registry-search").addEventListener("input", renderRegistry);
